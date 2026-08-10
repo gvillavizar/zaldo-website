@@ -1,0 +1,29 @@
+---
+interface Props {
+  class?: string;
+  markClass?: string;
+  light?: boolean;
+}
+
+const { class: className = '', markClass = 'h-8 w-8', light = false } =
+  Astro.props;
+---
+
+<a
+  href="/"
+  class:list={[
+    'inline-flex items-center gap-2.5 font-bold tracking-tight',
+    light ? 'text-white' : 'text-zaldo-ink',
+    className,
+  ]}
+  aria-label="Zaldo"
+>
+  <img
+    src="/logo-mark.png"
+    alt=""
+    width="32"
+    height="32"
+    class:list={[markClass, 'rounded-lg']}
+  />
+  <span class="text-xl leading-none">Zaldo</span>
+</a>

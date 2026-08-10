@@ -1,0 +1,135 @@
+---
+import Logo from './Logo.astro';
+
+const appUrl = 'https://zaldo.alante.net';
+const links = [
+  { href: '#metodo', label: 'Método' },
+  { href: '#funciones', label: 'Funciones' },
+  { href: '#como-funciona', label: 'Cómo funciona' },
+];
+---
+
+<header
+  id="site-header"
+  data-scrolled="false"
+  class="group/header fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background-color,border-color,backdrop-filter,box-shadow] duration-300 data-[scrolled=true]:border-zaldo-line data-[scrolled=true]:bg-white/90 data-[scrolled=true]:shadow-zaldo data-[scrolled=true]:backdrop-blur-md"
+>
+  <div
+    class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8"
+  >
+    <a
+      href="/"
+      id="header-logo"
+      class="inline-flex items-center gap-2.5 font-bold tracking-tight text-white transition-colors group-data-[scrolled=true]/header:text-zaldo-ink"
+      aria-label="Zaldo"
+    >
+      <img
+        src="/logo-mark.png"
+        alt=""
+        width="32"
+        height="32"
+        class="h-8 w-8 rounded-lg"
+      />
+      <span class="text-xl leading-none">Zaldo</span>
+    </a>
+
+    <nav
+      class="hidden items-center gap-8 text-sm font-medium text-white/80 transition-colors group-data-[scrolled=true]/header:text-zaldo-ink/80 md:flex"
+    >
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class="transition-colors hover:text-white group-data-[scrolled=true]/header:hover:text-zaldo-ink"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <a
+        href={`${appUrl}/login`}
+        class="hidden rounded-full px-3 py-2 text-sm font-semibold text-white/85 transition-colors hover:text-white group-data-[scrolled=true]/header:text-zaldo-ink/80 group-data-[scrolled=true]/header:hover:text-zaldo-ink sm:inline-flex"
+      >
+        Entrar
+      </a>
+      <a
+        href={`${appUrl}/register`}
+        class="inline-flex items-center rounded-full bg-zaldo-yellow px-4 py-2.5 text-sm font-semibold text-zaldo-ink shadow-zaldo transition hover:bg-zaldo-yellow-dark group-data-[scrolled=true]/header:bg-zaldo-ink group-data-[scrolled=true]/header:text-white group-data-[scrolled=true]/header:hover:bg-zaldo-ink/90"
+      >
+        Empezar gratis
+      </a>
+      <button
+        type="button"
+        id="menu-toggle"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors group-data-[scrolled=true]/header:border-zaldo-line group-data-[scrolled=true]/header:bg-white/70 group-data-[scrolled=true]/header:text-zaldo-ink md:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Abrir menú"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M4 7h16M4 12h16M4 17h16"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-nav"
+    class="hidden border-t border-white/10 bg-zaldo-ink/95 px-5 py-4 backdrop-blur-md group-data-[scrolled=true]/header:border-zaldo-line group-data-[scrolled=true]/header:bg-white/95 md:hidden"
+  >
+    <nav class="flex flex-col gap-1 text-sm font-medium">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class="rounded-xl px-3 py-3 text-white hover:bg-white/10 group-data-[scrolled=true]/header:text-zaldo-ink group-data-[scrolled=true]/header:hover:bg-zaldo-canvas"
+            data-mobile-link
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        href={`${appUrl}/login`}
+        class="rounded-xl px-3 py-3 text-slate-300 group-data-[scrolled=true]/header:text-zaldo-muted"
+        data-mobile-link
+      >
+        Entrar
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggle = document.getElementById('menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+
+  const onScroll = () => {
+    if (!header) return;
+    header.dataset.scrolled = window.scrollY > 12 ? 'true' : 'false';
+  };
+
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  toggle?.addEventListener('click', () => {
+    const open = mobileNav?.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  });
+
+  document.querySelectorAll('[data-mobile-link]').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileNav?.classList.add('hidden');
+      toggle?.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
