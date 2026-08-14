@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { withBase } from '../lib/paths';
 
 interface Props {
   title?: string;
@@ -26,9 +27,9 @@ const canonical = Astro.site
     <meta name="description" content={description} />
     <meta name="theme-color" content="#F0A818" />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="apple-touch-icon" href="/brand/icon-192.png" />
+    <link rel="icon" href={withBase('/favicon.png')} type="image/png" />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="any" />
+    <link rel="apple-touch-icon" href={withBase('/brand/icon-192.png')} />
     <link rel="preconnect" href="https://fonts.bunny.net" />
     <link
       href="https://fonts.bunny.net/css?family=dm-sans:400,500,600,700"
@@ -37,7 +38,7 @@ const canonical = Astro.site
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/logo-mark.png" />
+    <meta property="og:image" content={withBase('/logo-mark.png')} />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

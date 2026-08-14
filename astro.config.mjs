@@ -4,7 +4,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  // Set `site` to the marketing domain when you deploy (e.g. https://www.zaldo.app).
+  site: 'https://gvillavizar.github.io',
+  base: '/zaldo-website',
   vite: {
     plugins: [tailwindcss()],
   },

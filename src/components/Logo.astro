@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../lib/paths';
+
 interface Props {
   class?: string;
   markClass?: string;
@@ -7,10 +9,13 @@ interface Props {
 
 const { class: className = '', markClass = 'h-8 w-8', light = false } =
   Astro.props;
+
+const home = withBase('/');
+const logo = withBase('/logo-mark.png');
 ---
 
 <a
-  href="/"
+  href={home}
   class:list={[
     'inline-flex items-center gap-2.5 font-bold tracking-tight',
     light ? 'text-white' : 'text-zaldo-ink',
@@ -19,7 +24,7 @@ const { class: className = '', markClass = 'h-8 w-8', light = false } =
   aria-label="Zaldo"
 >
   <img
-    src="/logo-mark.png"
+    src={logo}
     alt=""
     width="32"
     height="32"

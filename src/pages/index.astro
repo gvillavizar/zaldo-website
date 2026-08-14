@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { withBase } from '../lib/paths';
 
 const appUrl = 'https://zaldo.alante.net';
 
@@ -20,7 +21,7 @@ const pillars = [
   },
   {
     title: 'Un plan flexible que aguanta la vida real',
-    body: 'Gastos programados, metas y cuentas en un solo lugar. Ajustas el mes sin perder el rumbo ni abrir otra hoja de cálculo.',
+    body: 'Gastos programados, metas, deudas y cuentas en un solo lugar. Ajustas el mes sin perder el rumbo ni abrir otra hoja de cálculo.',
     image: '/illustrations/undraw-mobile-payments.svg',
     alt: 'Ilustración de pagos y plan desde el móvil',
   },
@@ -48,9 +49,14 @@ const features = [
     image: '/illustrations/undraw-receipt.svg',
   },
   {
-    title: 'Metas visibles',
-    body: 'Ahorra con intención: asigna lo que falta, omite una meta este mes o empuja lo importante hacia adelante.',
+    title: 'Metas en tus sobres',
+    body: 'Un aporte cada mes, un saldo a alcanzar o un monto para una fecha. Asignas desde Listo para asignar.',
     image: '/illustrations/undraw-accomplishments.svg',
+  },
+  {
+    title: 'Deudas con un plan',
+    body: 'Préstamos y saldo arrastrado, con un plan de pagos. El extra va a una deuda a la vez. El gasto de tarjeta de este ciclo, si está en su sobre, no cuenta como deuda.',
+    image: '/illustrations/undraw-make-it-rain.svg',
   },
   {
     title: 'App instalable',
@@ -68,7 +74,7 @@ const steps = [
   {
     n: '02',
     title: 'Asigna cada peso',
-    body: 'Desde Listo para asignar, llena tus sobres. Necesidades primero, después deseos y metas.',
+    body: 'Desde Listo para asignar, llena tus sobres: lo del mes, las metas y el plan de deudas.',
   },
   {
     n: '03',
@@ -88,7 +94,7 @@ const outcomes = [
   },
   {
     title: 'Avanzar en deudas y metas',
-    body: 'Préstamos, tarjetas y ahorros conviven en el mismo plan, con números que cuadran.',
+    body: 'Metas de ahorro en tus sobres y un plan para liquidar deudas, con fecha a la vista.',
   },
   {
     title: 'Preparar el próximo mes',
@@ -180,7 +186,7 @@ const outcomes = [
           >
           </div>
           <img
-            src="/illustrations/savings-amico.svg"
+            src={withBase('/illustrations/savings-amico.svg')}
             alt="Ilustración de persona organizando sus ahorros"
             class="animate-float relative mx-auto w-full max-w-md drop-shadow-2xl lg:max-w-lg"
             width="560"
@@ -198,7 +204,7 @@ const outcomes = [
         <p class="font-medium text-zaldo-ink">
           Tus cuentas y sobres en un solo lugar.
         </p>
-        <p>Gastos programados y metas visibles.</p>
+        <p>Gastos programados, metas y un plan de deudas.</p>
         <p>Disponible real, sin dinero fantasma.</p>
       </div>
     </section>
@@ -244,7 +250,7 @@ const outcomes = [
                     class="absolute inset-6 rounded-[2rem] bg-zaldo-yellow/10 blur-2xl"
                   />
                   <img
-                    src={pillar.image}
+                    src={withBase(pillar.image)}
                     alt={pillar.alt}
                     class="relative mx-auto w-full max-w-md"
                     width="480"
@@ -272,8 +278,8 @@ const outcomes = [
             Todo lo que necesitas para llevar el mes con claridad.
           </h2>
           <p class="mt-4 text-base leading-relaxed text-zaldo-muted sm:text-lg">
-            Resumen, Presupuesto y Cuentas trabajan juntos. Tú decides; Zaldo
-            mantiene los números honestos.
+            Resumen, Presupuesto, Metas, Deudas y Cuentas trabajan juntos. Tú
+            decides; Zaldo mantiene los números honestos.
           </p>
         </div>
 
@@ -282,7 +288,7 @@ const outcomes = [
             features.map((feature) => (
               <article>
                 <img
-                  src={feature.image}
+                  src={withBase(feature.image)}
                   alt=""
                   class="mb-5 h-36 w-auto object-contain"
                   width="200"
@@ -318,7 +324,7 @@ const outcomes = [
             </h2>
           </div>
           <img
-            src="/illustrations/undraw-happy-news.svg"
+            src={withBase('/illustrations/undraw-happy-news.svg')}
             alt=""
             class="mx-auto hidden w-full max-w-sm lg:block"
             width="380"
@@ -426,7 +432,7 @@ const outcomes = [
           >
           </div>
           <img
-            src="/illustrations/financial-data.svg"
+            src={withBase('/illustrations/financial-data.svg')}
             alt="Ilustración de datos financieros claros"
             class="relative mx-auto w-full max-w-md"
             width="480"
