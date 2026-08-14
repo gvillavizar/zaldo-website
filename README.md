@@ -22,9 +22,13 @@ npm run dev
 ## Build
 
 ```bash
+nvm use 22
 npm run build
-npm run preview
 ```
+
+Output is `dist/`. For **zal.do**, copy the contents of `dist/` into the hosting account document root (`public_html`). Do not keep a `/zaldo-website/` prefix — assets must live at `/logo-mark.png` and `/_astro/...`.
+
+GitHub Pages still builds with `base: /zaldo-website` via the deploy workflow.
 
 ## Brand
 

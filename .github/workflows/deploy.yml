@@ -25,6 +25,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          ASTRO_SITE: https://gvillavizar.github.io
+          ASTRO_BASE: /zaldo-website
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
