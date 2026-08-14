@@ -1,6 +1,8 @@
 # Zaldo Website
 
-Marketing site for [Zaldo](https://zaldo.alante.net) — presupuesto personal por sobres.
+Marketing site for [Zaldo](https://zal.do) — presupuesto personal por sobres.
+
+The app lives at [app.zal.do](https://app.zal.do).
 
 ## Stack
 
